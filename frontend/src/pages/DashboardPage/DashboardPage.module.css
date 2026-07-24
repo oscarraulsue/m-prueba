@@ -1,0 +1,108 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.filtersForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.filterActions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.tableWrap table,
+.tableWrap thead,
+.tableWrap tbody,
+.tableWrap tr,
+.tableWrap th,
+.tableWrap td {
+  display: revert;
+}
+
+.numericCell {
+  text-align: right;
+}
+
+.clickableRow {
+  cursor: pointer;
+}
+
+.clickableRow:hover {
+  background: rgba(0, 158, 227, 0.05);
+}
+
+@media (max-width: 620px) {
+  .tableWrap {
+    overflow: visible;
+  }
+
+  .tableWrap table,
+  .tableWrap thead,
+  .tableWrap tbody,
+  .tableWrap tr,
+  .tableWrap th,
+  .tableWrap td {
+    display: block;
+  }
+
+  .tableWrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .tableWrap tbody {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .tableWrap tbody tr {
+    border: var(--border-medium);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .tableWrap td {
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.8rem 0.9rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .tableWrap td::before {
+    color: var(--color-text-muted);
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .numericCell {
+    text-align: left;
+  }
+}

@@ -1,0 +1,22 @@
+# Go
+*.exe
+*.test
+*.out
+vendor/
+
+# Node / Frontend
+node_modules/
+dist/
+coverage/
+.angular/
+.next/
+.svelte-kit/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

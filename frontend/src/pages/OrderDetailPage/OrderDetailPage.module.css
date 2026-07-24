@@ -1,0 +1,266 @@
+.detailGrid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.compact {
+  margin-bottom: 0.5rem;
+}
+
+.eyebrow {
+  color: var(--color-brand-dark);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.summaryGrid > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.summaryGrid span {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.mutedSmall {
+  color: var(--color-text-muted);
+  font-size: 0.78rem;
+}
+
+.mutedNote {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.statusControl {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.tableWrap table,
+.tableWrap thead,
+.tableWrap tbody,
+.tableWrap tr,
+.tableWrap th,
+.tableWrap td {
+  display: revert;
+}
+
+.numericCell {
+  text-align: right;
+}
+
+.secondaryButton {
+  border: 1px solid var(--control-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.secondaryButton:hover {
+  border-color: var(--control-border-hover);
+}
+
+.threadList {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.threadCard {
+  border: var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.replies {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid var(--color-primary);
+}
+
+.reply {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.threadActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.replyForm {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 220px;
+}
+
+.input {
+  flex: 1;
+}
+
+.resolveButton {
+  white-space: nowrap;
+}
+
+.composer {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: var(--border-soft);
+}
+
+.select {
+  width: 100%;
+}
+
+.textarea {
+  width: 100%;
+}
+
+@media (max-width: 980px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .tableWrap {
+    overflow: visible;
+  }
+
+  .tableWrap table,
+  .tableWrap thead,
+  .tableWrap tbody,
+  .tableWrap tr,
+  .tableWrap th,
+  .tableWrap td {
+    display: block;
+  }
+
+  .tableWrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .tableWrap tbody {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .tableWrap tbody tr {
+    border: var(--border-medium);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .tableWrap td {
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.8rem 0.9rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .tableWrap td::before {
+    color: var(--color-text-muted);
+    content: attr(data-label);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .numericCell {
+    text-align: left;
+  }
+
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Native print support: hide interactive controls, keep panels intact. */
+@media print {
+
+  .backLink,
+  .secondaryButton,
+  .statusControl,
+  .composer,
+  .threadActions {
+    display: none;
+  }
+
+  .detailGrid {
+    gap: 0.75rem;
+  }
+
+  .panel {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

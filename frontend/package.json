@@ -1,0 +1,39 @@
+{
+  "name": "challenge-frontend",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "preinstall": "cd ../backend && go build ./...",
+    "pretest": "bash ../setup.sh",
+    "prestart": "bash ../setup.sh",
+    "vite": "vite",
+    "client": "vite --host 0.0.0.0 --port 3000",
+    "server": "cd ../backend && go run ./...",
+    "start": "npx concurrently \"npm run server\" \"npm run client\"",
+    "build": "tsc && vite build",
+    "test-frontend": "npx tsc --noEmit && vitest run",
+    "test-frontend:coverage": "vitest run --coverage",
+    "test-backend": "cd ../backend && go test -race -count=1 ./...",
+    "test": "npm run test-frontend && npm run test-backend",
+    "posttest": "echo 'done'"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.101.2",
+    "concurrently": "^8.0.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "jsdom": "^29.1.1",
+    "typescript": "^6.0.3",
+    "vite": "^8.1.3",
+    "vitest": "^4.1.10"
+  }
+}
